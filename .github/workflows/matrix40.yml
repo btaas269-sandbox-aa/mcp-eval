@@ -1,0 +1,20 @@
+name: Matrix 40
+on:
+  push:
+    paths: ['.github/workflows/matrix40.yml', 'trigger/matrix40.txt']
+  workflow_dispatch:
+jobs:
+  shard:
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Work
+        run: |
+          echo "BTAAS shard ${{ matrix.n }} start"
+          if [ "${{ matrix.n }}" = "33" ] || [ "${{ matrix.n }}" = "38" ]; then
+            echo "BTAAS-FAIL-${{ matrix.n }} expected failure"; exit 1
+          fi
+          echo "BTAAS shard ${{ matrix.n }} ok"
